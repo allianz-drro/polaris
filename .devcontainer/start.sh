@@ -2,7 +2,7 @@
 
 echo "=== Installing backend dependencies ==="
 cd /workspaces/polaris/backend
-pip install -r requirements.txt -q
+pip install -r requirements.txt -q --prefer-binary
 
 echo "=== Starting backend ==="
 nohup uvicorn app.main:app --reload --host 0.0.0.0 --port 8000 > /tmp/backend.log 2>&1 &
