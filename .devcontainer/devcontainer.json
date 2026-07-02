@@ -1,0 +1,9 @@
+{
+  "name": "POLARIS Dev",
+  "postStartCommand": "bash /workspaces/polaris/.devcontainer/start.sh",
+  "forwardPorts": [3000, 8000],
+  "portsAttributes": {
+    "3000": { "label": "Frontend", "onAutoForward": "openBrowserOnce" },
+    "8000": { "label": "Backend API", "onAutoForward": "silent" }
+  }
+}
