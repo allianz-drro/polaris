@@ -2,9 +2,10 @@
   "name": "POLARIS Dev",
   "image": "mcr.microsoft.com/devcontainers/python:3.12-bullseye",
   "features": {
-    "ghcr.io/devcontainers/features/node:1": { "version": "20" }
+    "ghcr.io/devcontainers/features/node:1": { "version": "20" },
+    "ghcr.io/devcontainers/features/common-utils:2": {}
   },
-  "postCreateCommand": "bash /workspaces/polaris/.devcontainer/setup.sh",
+  "onCreateCommand": "bash /workspaces/polaris/.devcontainer/setup.sh",
   "postStartCommand": "bash /workspaces/polaris/.devcontainer/start.sh",
   "forwardPorts": [3000, 8000],
   "portsAttributes": {
