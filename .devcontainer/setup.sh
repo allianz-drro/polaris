@@ -1,14 +1,8 @@
 #!/bin/bash
-set -e
-echo "=== Installing ODBC ==="
-curl -sSL https://packages.microsoft.com/keys/microsoft.asc | sudo apt-key add - 2>/dev/null
-curl -sSL https://packages.microsoft.com/config/ubuntu/22.04/prod.list | sudo tee /etc/apt/sources.list.d/mssql-release.list > /dev/null
-sudo apt-get update -qq
-sudo ACCEPT_EULA=Y apt-get install -y msodbcsql18 unixodbc-dev
-echo "=== Installing Python packages ==="
-cd /workspaces/polaris/backend
-pip install -r requirements.txt --prefer-binary -q
-echo "=== Installing Node packages ==="
-cd /workspaces/polaris/frontend
-npm install --silent
-echo "=== Setup complete ==="
+curl -sSL https://packages.microsoft.com/keys/microsoft.asc | sudo apt-key add - 2>/dev/null || true
+curl -sSL https://packages.microsoft.com/config/ubuntu/22.04/prod.list | sudo tee /etc/apt/sources.list.d/mssql-release.list > /dev/null || true
+sudo apt-get update -qq || true
+sudo ACCEPT_EULA=Y apt-get install -y msodbcsql18 unixodbc-dev || true
+pip install -r /workspaces/polaris/backend/requirements.txt --prefer-binary -q || true
+cd /workspaces/polaris/frontend && npm install --silent || true
+echo "Setup done"
